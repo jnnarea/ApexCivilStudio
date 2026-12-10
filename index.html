@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Civil Studio | Edukasi & Portofolio Teknik Sipil</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0B0F19',
+                        darksurface: '#0F172A',
+                        darkcard: '#182232',
+                        darkcardhover: '#1E293B',
+                        slateborder: '#334155',
+                        brandblue: '#38BDF8',
+                        brandcyan: '#22D3EE',
+                        brandamber: '#F59E0B',
+                        brandnavy: '#1E3A8A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styling & Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.15);
+        }
+        .active-nav {
+            color: #38BDF8 !important;
+            border-bottom: 2px solid #38BDF8;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brandblue selection:text-darkbg">
+
+    <!-- TOP ACADEMIC HEADER BANNER -->
+    <div class="bg-gradient-to-r from-slate-900 via-darkcard to-slate-900 border-b border-slateborder/60 py-1.5 px-4 text-xs text-slate-400 text-center flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-2 mx-auto md:mx-0">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Tugas UTS Pemrograman Web Berbasis CMS</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-brandcyan font-mono">Kelas R2 Teknik Sipil</span>
+        </div>
+        <div class="font-mono text-slate-300 mx-auto md:mx-0">
+            Karya: <strong class="text-slate-100">Reyhan Junaidi Aprisal</strong> (NIM: <span class="text-brandblue">2511102443010</span>)
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 bg-darkbg/90 backdrop-blur-md border-b border-slateborder/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" onclick="switchView('beranda')" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brandblue to-brandnavy flex items-center justify-center text-darkbg font-bold shadow-lg shadow-brandblue/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid font-black text-xl text-darkbg">📐</i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                            APEX<span class="text-brandblue">CIVIL</span>
+                        </span>
+                        <span class="block text-[10px] uppercase font-mono tracking-widest text-slate-400">STUDIO • ENGINEERING MEDIA</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1 font-medium text-sm text-slate-300">
+                    <button onclick="switchView('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors active-nav">Beranda</button>
+                    <button onclick="switchView('materi')" id="nav-materi" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Materi</button>
+                    <button onclick="switchView('material')" id="nav-material" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Material Konstruksi</button>
+                    <button onclick="switchView('teknologi')" id="nav-teknologi" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Teknologi</button>
+                    <button onclick="switchView('proyek')" id="nav-proyek" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Dokumentasi Proyek</button>
+                    <button onclick="switchView('tentang')" id="nav-tentang" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Tentang</button>
+                    <button onclick="switchView('kontak')" id="nav-kontak" class="nav-btn px-3 py-2 rounded-md hover:text-brandblue transition-colors">Kontak</button>
+                </nav>
+
+                <!-- Actions: Calculator Trigger & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCalcModal()" class="hidden sm:flex items-center gap-2 bg-brandamber/10 text-brandamber border border-brandamber/30 hover:bg-brandamber hover:text-darkbg px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Kalkulator Beton & RAB</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 text-slate-400 hover:text-white rounded-lg bg-darkcard border border-slateborder">
+                        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-b border-slateborder bg-darksurface px-4 pt-3 pb-6 space-y-2">
+            <button onclick="switchView('beranda')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Beranda</button>
+            <button onclick="switchView('materi')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Materi Edukasi</button>
+            <button onclick="switchView('material')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Material Konstruksi</button>
+            <button onclick="switchView('teknologi')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Teknologi Konstruksi</button>
+            <button onclick="switchView('proyek')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Dokumentasi Proyek</button>
+            <button onclick="switchView('tentang')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Tentang Studio</button>
+            <button onclick="switchView('kontak')" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-slate-200 hover:bg-darkcard hover:text-brandblue font-medium">Kontak</button>
+            <div class="pt-2">
+                <button onclick="openCalcModal()" class="w-full flex items-center justify-center gap-2 bg-brandamber text-darkbg font-semibold py-2.5 rounded-lg text-sm">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Kalkulator Beton & RAB</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DYNAMIC VIEW CONTAINERS -->
+    <main class="flex-grow">
+        
+        <!-- ================= HALAMAN BERANDA ================= -->
+        <section id="view-beranda" class="view-section">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-grid-pattern py-16 lg:py-24 border-b border-slateborder/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Hero Left Content -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandblue/10 border border-brandblue/30 text-brandblue text-xs font-semibold tracking-wide">
+                                <i class="fa-solid fa-graduation-cap"></i> Media Edukasi Digital Teknik Sipil
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                                Edukasi & Portofolio <br class="hidden sm:inline"/>
+                                <span class="bg-gradient-to-r from-brandblue via-brandcyan to-emerald-400 bg-clip-text text-transparent">
+                                    Rekayasa Teknik Sipil
+                                </span> Terstruktur
+                            </h1>
+                            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                                Platform digital integratif karya <strong class="text-white">Reyhan Junaidi Aprisal</strong> yang menyajikan materi dasar konstruksi, pemodelan CAD/BIM, estimasi RAB, dan analisis struktur untuk mahasiswa serta praktisi konstruksi.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="switchView('materi')" class="bg-brandblue hover:bg-sky-400 text-darkbg font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-brandblue/25 transition-all flex items-center gap-2">
+                                    <span>Jelajahi Materi</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                                <button onclick="switchView('tentang')" class="bg-darkcard border border-slateborder hover:border-slate-500 text-slate-200 font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-info text-brandcyan"></i>
+                                    <span>Kenali Apex Civil Studio</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Badges & Statistics -->
+                            <div class="pt-6 border-t border-slateborder/50 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-brandblue">4+</div>
+                                    <div class="text-xs text-slate-400">Modul Utam</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-brandcyan">SNI</div>
+                                    <div class="text-xs text-slate-400">Standar Acuan</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-brandamber">BIM/CAD</div>
+                                    <div class="text-xs text-slate-400">Teknologi Modern</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right Visual Card -->
+                        <div class="lg:col-span-5 relative">
+                            <div class="relative mx-auto max-w-md lg:max-w-none bg-darkcard border border-slateborder rounded-2xl p-6 glow-effect space-y-6">
+                                <div class="flex items-center justify-between border-b border-slateborder/60 pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">CIVIL-SPEC-2026.CAD</span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-xl bg-darksurface border border-slateborder/80 flex items-center gap-4">
+                                        <div class="w-12 h-12 rounded-lg bg-brandblue/10 border border-brandblue/30 flex items-center justify-center text-brandblue text-xl">
+                                            🏗️
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">Struktur Beton Bertulang</h4>
+                                            <p class="text-xs text-slate-400">SNI 2847:2019 • Fc' 25 MPa • Rebar As-350</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-darksurface border border-slateborder/80 flex items-center gap-4">
+                                        <div class="w-12 h-12 rounded-lg bg-brandcyan/10 border border-brandcyan/30 flex items-center justify-center text-brandcyan text-xl">
+                                            💻
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">Pemodelan BIM & CAD 3D</h4>
+                                            <p class="text-xs text-slate-400">Revit Architecture & Structural Analysis</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-darksurface border border-slateborder/80 flex items-center gap-4">
+                                        <div class="w-12 h-12 rounded-lg bg-brandamber/10 border border-brandamber/30 flex items-center justify-center text-brandamber text-xl">
+                                            📊
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">Estimasi RAB & BQ Projek</h4>
+                                            <p class="text-xs text-slate-400">Analisis Harga Satuan Pekerjaan (AHSP)</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 bg-brandblue/10 border border-brandblue/20 rounded-xl flex items-center justify-between text-xs">
+                                    <span class="text-slate-300">Pengembang Platform:</span>
+                                    <span class="font-bold text-brandblue">Reyhan Junaidi A. (R2)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Live Search Bar -->
+            <div class="max-w-4xl mx-auto px-4 -mt-7 relative z-20">
+                <div class="bg-darksurface border-2 border-slateborder focus-within:border-brandblue rounded-2xl p-2 shadow-2xl flex items-center gap-3 transition-colors">
+                    <div class="pl-3 text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </div>
+                    <input type="text" id="home-search-input" onkeyup="handleHomeSearch()" placeholder="Cari materi beton, baja, pondasi, RAB, atau software CAD/BIM..." class="bg-transparent w-full text-slate-100 placeholder-slate-400 text-sm sm:text-base focus:outline-none">
+                    <button onclick="handleHomeSearchBtn()" class="bg-brandblue hover:bg-sky-400 text-darkbg font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap">
+                        Cari Materi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Categories Grid Section -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Kategori Pembelajaran Utama</h2>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto">Kurikulum terstruktur dirancang khusus untuk memenuhi kebutuhan akademik mahasiswa Teknik Sipil tingkat awal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category 1 -->
+                    <div onclick="filterCategoryAndSwitch('Material Konstruksi')" class="bg-darkcard border border-slateborder hover:border-brandblue/60 p-6 rounded-2xl transition-all hover:-translate-y-1 cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-brandblue border border-blue-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            🧱
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brandblue transition-colors">Material Konstruksi</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Pengenalan beton, baja tulangan, kayu rekayasa, dan bahan perkerasan jalan.</p>
+                        <span class="text-xs text-brandblue font-semibold flex items-center gap-1">
+                            Pelajari Material <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div onclick="filterCategoryAndSwitch('Dasar Konstruksi Bangunan')" class="bg-darkcard border border-slateborder hover:border-brandcyan/60 p-6 rounded-2xl transition-all hover:-translate-y-1 cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-brandcyan border border-cyan-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            🏛️
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brandcyan transition-colors">Dasar Konstruksi</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Prinsip elemen struktur: Pondasi, Kolom, Balok, Plat lantai, dan Rangka Atap.</p>
+                        <span class="text-xs text-brandcyan font-semibold flex items-center gap-1">
+                            Pelajari Dasar Struktur <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div onclick="filterCategoryAndSwitch('Teknologi Konstruksi')" class="bg-darkcard border border-slateborder hover:border-brandamber/60 p-6 rounded-2xl transition-all hover:-translate-y-1 cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-brandamber border border-amber-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            🖥️
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brandamber transition-colors">Teknologi Konstruksi</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Pemanfaatan software BIM (Revit), CAD 2D/3D, SAP2000, serta sistem Precast.</p>
+                        <span class="text-xs text-brandamber font-semibold flex items-center gap-1">
+                            Pelajari Software <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div onclick="filterCategoryAndSwitch('Dokumentasi Proyek')" class="bg-darkcard border border-slateborder hover:border-emerald-500/60 p-6 rounded-2xl transition-all hover:-translate-y-1 cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            📋
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Dokumentasi Proyek</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Gambar kerja (Shop Drawings), penyusunan RAB/BQ, & studi kasus lapangan.</p>
+                        <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
+                            Lihat Dokumentasi <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Articles Section -->
+            <div class="py-12 bg-darksurface/50 border-t border-b border-slateborder/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-brandblue tracking-wider">MODUL EDUKASI PILIHAN</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Artikel & Pembahasan Teknis</h2>
+                        </div>
+                        <button onclick="switchView('materi')" class="text-sm font-semibold text-brandblue hover:text-sky-300 flex items-center gap-2">
+                            <span>Lihat Semua Artikel</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Article Grid -->
+                    <div id="home-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Dynamically Generated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Banner -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-brandnavy via-darkcard to-darksurface border border-brandblue/30 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                    <div class="relative z-10 space-y-4 max-w-2xl mx-auto">
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Mulai Perjalanan Belajarmu di Dunia Konstruksi</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Akses seluruh materi dasar, standar teknis SNI, dan simulasi perhitungkan RAB secara gratis di platform Apex Civil Studio.
+                        </p>
+                        <div class="pt-4 flex flex-wrap justify-center gap-4">
+                            <button onclick="switchView('materi')" class="bg-brandblue hover:bg-sky-400 text-darkbg font-bold px-7 py-3 rounded-xl transition-all shadow-lg shadow-brandblue/20">
+                                Buka Katalog Materi
+                            </button>
+                            <button onclick="switchView('kontak')" class="bg-darksurface border border-slateborder hover:border-slate-400 text-white font-semibold px-7 py-3 rounded-xl transition-all">
+                                Ajukan Pertanyaan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN MATERI EDUKASI ================= -->
+        <section id="view-materi" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <!-- Header -->
+                <div class="border-b border-slateborder/80 pb-6 space-y-2">
+                    <span class="text-xs font-mono text-brandblue uppercase">Katalog Edukasi Teknik Sipil</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Pusat Materi & Artikel Teknik</h1>
+                    <p class="text-slate-400 text-sm max-w-2xl">Jelajahi dokumentasi materi perkuliahan terstruktur, referensi standar SNI, dan panduan dasar rekayasa.</p>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-darkcard p-4 rounded-2xl border border-slateborder">
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2" id="category-filter-pills">
+                        <button onclick="filterMateri('All')" class="cat-pill active-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brandblue text-darkbg transition-colors">Semua Kategori</button>
+                        <button onclick="filterMateri('Material Konstruksi')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darksurface text-slate-300 border border-slateborder hover:border-brandblue transition-colors">Material Konstruksi</button>
+                        <button onclick="filterMateri('Dasar Konstruksi Bangunan')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darksurface text-slate-300 border border-slateborder hover:border-brandblue transition-colors">Dasar Konstruksi</button>
+                        <button onclick="filterMateri('Teknologi Konstruksi')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darksurface text-slate-300 border border-slateborder hover:border-brandblue transition-colors">Teknologi</button>
+                        <button onclick="filterMateri('Dokumentasi Proyek')" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-darksurface text-slate-300 border border-slateborder hover:border-brandblue transition-colors">Dokumentasi Proyek</button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative min-w-[260px]">
+                        <input type="text" id="materi-search-input" onkeyup="filterMateriSearch()" placeholder="Cari artikel..." class="w-full bg-darksurface border border-slateborder rounded-xl px-4 py-2 pl-9 text-xs text-white focus:outline-none focus:border-brandblue">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- Article Count Badge -->
+                <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                    <span>Menampilkan: <strong id="materi-count-text" class="text-brandblue">6</strong> artikel</span>
+                    <span>Format Standar: SNI / ACI / ISO</span>
+                </div>
+
+                <!-- Articles Grid Container -->
+                <div id="materi-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN MATERIAL KONSTRUKSI ================= -->
+        <section id="view-material" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="border-b border-slateborder/80 pb-6 space-y-2">
+                    <span class="text-xs font-mono text-brandamber uppercase">Komponen Utama Struktur</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Material Konstruksi Bangunan</h1>
+                    <p class="text-slate-400 text-sm max-w-2xl">Penjelasan mendalam mengenai spesifikasi teknis, karakteristik fisik, fungsi, dan standar penggunaan material utama dalam dunia rekayasa sipil.</p>
+                </div>
+
+                <!-- Materials Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="material-cards-container">
+                    <!-- Dynamically Rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN TEKNOLOGI KONSTRUKSI ================= -->
+        <section id="view-teknologi" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="border-b border-slateborder/80 pb-6 space-y-2">
+                    <span class="text-xs font-mono text-brandcyan uppercase">Inovasi & Software Rekayasa</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Teknologi Konstruksi Modern</h1>
+                    <p class="text-slate-400 text-sm max-w-2xl">Pemanfaatan perangkat lunak terkini, metode digitalisasi BIM, dan teknologi pra-cetak untuk meningkatkan presisi dan efisiensi proyek.</p>
+                </div>
+
+                <!-- Tech Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="teknologi-cards-container">
+                    <!-- Dynamically Rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN DOKUMENTASI PROYEK ================= -->
+        <section id="view-proyek" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="border-b border-slateborder/80 pb-6 space-y-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono text-emerald-400 uppercase">Studi Kasus & Galeri</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Dokumentasi Proyek Simulasi</h1>
+                        <p class="text-slate-400 text-sm max-w-2xl">Dokumentasi portofolio perancangan teknis dan pemodelan proyek sebagai bahan pembelajaran akademik.</p>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                        <i class="fa-solid fa-flask"></i> Data Simulasi Akademik UTS
+                    </div>
+                </div>
+
+                <!-- Project Gallery Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="proyek-cards-container">
+                    <!-- Dynamically Rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN TENTANG ================= -->
+        <section id="view-tentang" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- Banner Intro -->
+                <div class="bg-darkcard border border-slateborder rounded-3xl p-8 sm:p-12 space-y-6">
+                    <div class="inline-block px-3 py-1 rounded-full bg-brandblue/10 border border-brandblue/30 text-brandblue text-xs font-semibold">
+                        Profil & Konsep CMS WordPress
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Tentang Apex Civil Studio</h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl">
+                        <strong>Apex Civil Studio</strong> dirancang sebagai media pembelajaran digital independen untuk membantu mahasiswa Teknik Sipil, khususnya mahasiswa tingkat awal, dalam memahami konsep dasar konstruksi bangunan, material rekayasa, pemodelan digital, dan manajemen biaya. Website ini dikembangkan sebagai karya tugas Ujian Tengah Semester (UTS) mata kuliah <strong>Pemrograman Web Berbasis CMS</strong>.
+                    </p>
+
+                    <!-- Profile Student Card -->
+                    <div class="bg-darksurface border border-slateborder rounded-2xl p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-3 flex justify-center">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-brandblue to-brandnavy flex items-center justify-center text-3xl text-white font-bold border-4 border-slateborder">
+                                RJA
+                            </div>
+                        </div>
+                        <div class="md:col-span-9 space-y-2 text-center md:text-left">
+                            <div class="text-xs font-mono text-brandcyan">PENYUSUN & PEMBANGUN WEB</div>
+                            <h3 class="text-xl font-bold text-white">Reyhan Junaidi Aprisal</h3>
+                            <div class="text-xs text-slate-400 font-mono space-y-1">
+                                <div>NIM: <span class="text-brandblue font-bold">2511102443010</span></div>
+                                <div>Program Studi: Teknik Sipil (Kelas R2)</div>
+                                <div>Mata Kuliah: Pemrograman Web Berbasis CMS (UTS Project)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WordPress CMS Architecture Mapping Concept -->
+                <div class="space-y-6">
+                    <div class="text-center space-y-2">
+                        <span class="text-xs font-mono text-brandamber uppercase">Arsitektur CMS WordPress</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Konsep Pengelolaan Konten CMS</h2>
+                        <p class="text-slate-400 text-sm max-w-xl mx-auto">Rancangan struktur data dan pemetaan fitur jika platform Apex Civil Studio diimplementasikan sepenuhnya pada CMS WordPress.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Pages Concept -->
+                        <div class="bg-darkcard border border-slateborder p-6 rounded-2xl space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-brandblue flex items-center justify-center font-bold">
+                                📄
+                            </div>
+                            <h3 class="font-bold text-white text-base">1. WordPress Pages (Statis)</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Halaman berkonten tetap yang tidak sering berubah, seperti Halaman Beranda, Halaman Tentang Studio, Halaman Kontak, dan Portofolio Profil.
+                            </p>
+                        </div>
+
+                        <!-- Posts & Taxonomy Concept -->
+                        <div class="bg-darkcard border border-slateborder p-6 rounded-2xl space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-brandcyan flex items-center justify-center font-bold">
+                                📝
+                            </div>
+                            <h3 class="font-bold text-white text-base">2. Posts, Categories & Tags</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Konten dinamis berupa modul artikel edukasi yang dikelompokkan ke dalam kategori (Material, Dasar Konstruksi, BIM) serta tag teknis (#beton, #rebar, #SNI).
+                            </p>
+                        </div>
+
+                        <!-- Roles Concept -->
+                        <div class="bg-darkcard border border-slateborder p-6 rounded-2xl space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-brandamber flex items-center justify-center font-bold">
+                                👥
+                            </div>
+                            <h3 class="font-bold text-white text-base">3. User Roles & Permission</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Pembagian peran: Administrator (Reyhan J. Aprisal), Editor (Dosen/Reviewer), dan Subscriber/Pengunjung (Mahasiswa/Public User).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN KONTAK ================= -->
+        <section id="view-kontak" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="border-b border-slateborder/80 pb-6 space-y-2">
+                    <span class="text-xs font-mono text-brandblue uppercase">Hubungi Pengembang</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Layanan Kontak & Diskusi</h1>
+                    <p class="text-slate-400 text-sm max-w-2xl">Kirimkan pertanyaan seputar materi teknik sipil, masukan pengembanan platform, atau konsultasi akademik.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 bg-darkcard border border-slateborder p-6 sm:p-8 rounded-3xl space-y-6">
+                        <h3 class="text-xl font-bold text-white">Formulir Pesan Interaktif</h3>
+                        
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="contact-name" required placeholder="Contoh: Budi Pratama" class="w-full bg-darksurface border border-slateborder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brandblue">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Email *</label>
+                                    <input type="email" id="contact-email" required placeholder="budi@student.ac.id" class="w-full bg-darksurface border border-slateborder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brandblue">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Kategori / Subjek Pertanyaan</label>
+                                <select id="contact-category" class="w-full bg-darksurface border border-slateborder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brandblue">
+                                    <option value="Pertanyaan Materi Akademik">Pertanyaan Materi Akademik</option>
+                                    <option value="Diskusi Software CAD/BIM">Diskusi Software CAD/BIM</option>
+                                    <option value="Konsultasi RAB / AHSP">Konsultasi RAB / AHSP</option>
+                                    <option value="Masukan Website UTS">Masukan Website UTS</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Isi Pesan *</label>
+                                <textarea id="contact-message" required rows="5" placeholder="Tuliskan pesan atau pertanyaan teknis Anda di sini..." class="w-full bg-darksurface border border-slateborder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brandblue"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brandblue hover:bg-sky-400 text-darkbg font-bold py-3.5 rounded-xl transition-colors shadow-lg shadow-brandblue/20 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Pesan Simulasi</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info Sidebar -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-darkcard border border-slateborder p-6 rounded-3xl space-y-6">
+                            <h3 class="text-xl font-bold text-white">Informasi Akademik</h3>
+                            
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brandblue/10 text-brandblue flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Pengembang Platform</div>
+                                        <div class="font-bold text-white">Reyhan Junaidi Aprisal</div>
+                                        <div class="text-xs text-brandcyan font-mono">NIM: 2511102443010</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brandcyan/10 text-brandcyan flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Program Studi & Kelas</div>
+                                        <div class="font-semibold text-white">Teknik Sipil (Kelas R2)</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brandamber/10 text-brandamber flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Email Akademik Simulasi</div>
+                                        <div class="font-mono text-xs text-slate-200">reyhan.aprisal@student.apexcivil.ac.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notice card -->
+                        <div class="bg-darksurface border border-slateborder p-6 rounded-3xl text-xs text-slate-400 leading-relaxed space-y-2">
+                            <div class="font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-exclamation text-brandamber"></i> Catatan Transparansi
+                            </div>
+                            <p>Formulir kontak ini dilengkapi validasi JavaScript dinamis. Pesan yang dikirim akan diproses oleh handler simulasi tanpa membutuhkan server backend nyata.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-darksurface border-t border-slateborder/80 mt-16 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Col 1: Brand -->
+                <div class="space-y-3 md:col-span-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">📐</span>
+                        <span class="font-bold text-white text-base">APEX<span class="text-brandblue">CIVIL</span></span>
+                    </div>
+                    <p class="leading-relaxed">Platform digital edukasi rekayasa teknik sipil dan media portofolio akademik karya mahasiswa.</p>
+                    <div class="font-mono text-[11px] text-slate-500">CMS WordPress Architecture Concept</div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-[11px]">Navigasi Utama</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="switchView('beranda')" class="hover:text-brandblue transition-colors">Beranda</a></li>
+                        <li><a href="#" onclick="switchView('materi')" class="hover:text-brandblue transition-colors">Katalog Materi</a></li>
+                        <li><a href="#" onclick="switchView('material')" class="hover:text-brandblue transition-colors">Material Konstruksi</a></li>
+                        <li><a href="#" onclick="switchView('teknologi')" class="hover:text-brandblue transition-colors">Teknologi & Software</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Standar & Kategori -->
+                <div>
+                    <h4 class="font-bold text-white mb-3 uppercase tracking-wider text-[11px]">Topik Pembelajaran</h4>
+                    <ul class="space-y-2">
+                        <li><span class="text-slate-400">Beton Bertulang (SNI 2847:2019)</span></li>
+                        <li><span class="text-slate-400">Baja Tulangan & Rebar</span></li>
+                        <li><span class="text-slate-400">Building Information Modeling (BIM)</span></li>
+                        <li><span class="text-slate-400">Estimasi RAB & AHSP</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Identitas Mahasiswa -->
+                <div class="space-y-2 bg-darkcard p-4 rounded-xl border border-slateborder">
+                    <h4 class="font-bold text-white text-xs">Identitas UTS Student</h4>
+                    <div class="text-slate-300 font-semibold">Reyhan Junaidi Aprisal</div>
+                    <div class="font-mono text-brandblue">NIM: 2511102443010</div>
+                    <div class="text-slate-400">Kelas R2 • Teknik Sipil</div>
+                    <div class="pt-1 text-[10px] text-slate-500">Mata Kuliah: Pemrograman Web Berbasis CMS</div>
+                </div>
+            </div>
+
+            <div class="border-t border-slateborder/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <p>&copy; 2026 Apex Civil Studio. Seluruh hak cipta dilindungi undang-undang.</p>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <span class="font-mono text-[11px]">Versi SPA 1.0 (WordPress Ready)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: FULL ARTICLE READER MODAL -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-darkbg/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 flex justify-center items-start pt-10 sm:pt-16">
+        <div class="bg-darkcard border border-slateborder w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-auto space-y-6 relative">
+            <!-- Modal Header Toolbar -->
+            <div class="bg-darksurface px-6 py-4 border-b border-slateborder flex items-center justify-between">
+                <span id="modal-cat-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brandblue/10 text-brandblue border border-brandblue/30">
+                    Kategori
+                </span>
+                <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-darkcard hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="px-6 sm:px-8 space-y-6 max-h-[75vh] overflow-y-auto" id="modal-article-body">
+                <!-- Dynamically Inserted -->
+            </div>
+
+            <!-- Modal Discussion Comment Section -->
+            <div class="px-6 sm:px-8 py-4 bg-darksurface border-t border-slateborder space-y-4">
+                <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-regular fa-comments text-brandblue"></i> Discussion & Komentar Simulasi
+                </h4>
+                <div id="modal-comments-list" class="space-y-3 text-xs">
+                    <!-- Dynamic Comments -->
+                </div>
+                <form onsubmit="handleAddComment(event)" class="flex gap-2">
+                    <input type="text" id="comment-input" required placeholder="Tuliskan komentar akademik Anda..." class="flex-grow bg-darkcard border border-slateborder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brandblue">
+                    <button type="submit" class="bg-brandblue text-darkbg font-bold px-4 py-2 rounded-xl text-xs hover:bg-sky-400 transition-colors">
+                        Kirim
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SNI CONCRETE MIX & RAB CALCULATOR MODAL -->
+    <div id="calc-modal" class="fixed inset-0 z-50 hidden bg-darkbg/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 flex justify-center items-start pt-10 sm:pt-16">
+        <div class="bg-darkcard border border-slateborder w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-auto space-y-6 relative">
+            <div class="bg-darksurface px-6 py-4 border-b border-slateborder flex items-center justify-between">
+                <div class="flex items-center gap-2 text-brandamber">
+                    <i class="fa-solid fa-calculator text-lg"></i>
+                    <h3 class="font-bold text-white text-sm sm:text-base">Kalkulator Beton SNI & Estimasi RAB Mini</h3>
+                </div>
+                <button onclick="closeCalcModal()" class="w-8 h-8 rounded-full bg-darkcard hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Panjang Struktur (m)</label>
+                        <input type="number" id="calc-length" value="6" step="0.1" class="w-full bg-darksurface border border-slateborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brandamber">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Lebar Struktur (m)</label>
+                        <input type="number" id="calc-width" value="0.3" step="0.05" class="w-full bg-darksurface border border-slateborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brandamber">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tinggi / Tebal (m)</label>
+                        <input type="number" id="calc-height" value="0.4" step="0.05" class="w-full bg-darksurface border border-slateborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brandamber">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mutu Beton Acuan</label>
+                        <select id="calc-grade" class="w-full bg-darksurface border border-slateborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brandamber">
+                            <option value="K225">K-225 (fc' 19.3 MPa) - Struktur Sedang</option>
+                            <option value="K250" selected>K-250 (fc' 21.7 MPa) - Balok & Kolom Utama</option>
+                            <option value="K300">K-300 (fc' 24.9 MPa) - Struktur Tinggi/Plat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Estimasi Biaya per m³ (IDR)</label>
+                        <input type="number" id="calc-price-per-m3" value="1150000" step="50000" class="w-full bg-darksurface border border-slateborder rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brandamber">
+                    </div>
+                </div>
+
+                <button onclick="runConcreteCalculation()" class="w-full bg-brandamber hover:bg-amber-400 text-darkbg font-bold py-3 rounded-xl transition-colors shadow-lg shadow-brandamber/20">
+                    Hitung Volume & Kebutuhan Material SNI
+                </button>
+
+                <!-- Calculation Results Output -->
+                <div id="calc-result" class="bg-darksurface border border-slateborder p-4 rounded-2xl space-y-3">
+                    <div class="text-xs font-mono text-slate-400 flex justify-between">
+                        <span>VOLUME BETON TOTAL:</span>
+                        <strong id="res-volume" class="text-brandamber text-sm">0.72 m³</strong>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center pt-2">
+                        <div class="bg-darkcard p-2 rounded-xl border border-slateborder">
+                            <span class="block text-[10px] text-slate-400">Semen (50kg)</span>
+                            <span id="res-semen" class="font-bold text-white text-sm">5.5 zak</span>
+                        </div>
+                        <div class="bg-darkcard p-2 rounded-xl border border-slateborder">
+                            <span class="block text-[10px] text-slate-400">Pasir Beton</span>
+                            <span id="res-pasir" class="font-bold text-white text-sm">0.48 m³</span>
+                        </div>
+                        <div class="bg-darkcard p-2 rounded-xl border border-slateborder">
+                            <span class="block text-[10px] text-slate-400">Kerikil/Split</span>
+                            <span id="res-kerikil" class="font-bold text-white text-sm">0.72 m³</span>
+                        </div>
+                        <div class="bg-darkcard p-2 rounded-xl border border-slateborder">
+                            <span class="block text-[10px] text-slate-400">Air bersih</span>
+                            <span id="res-air" class="font-bold text-white text-sm">155 Liter</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slateborder flex justify-between items-center text-xs">
+                        <span class="text-slate-300">Estimasi Total Biaya Pengecoran:</span>
+                        <span id="res-total-cost" class="text-base font-extrabold text-emerald-400">Rp 828,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-brandblue text-darkbg px-5 py-3 rounded-2xl shadow-2xl font-semibold text-xs flex items-center gap-3 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-base"></i>
+        <span id="toast-message">Pesan berhasil dikirim!</span>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        /* ================= ARTICLES DATASTORE ================= */
+        const ARTICLES_DATA = [
+            {
+                id: 1,
+                title: "Mengenal Beton dan Bahan Penyusunnya Berdasarkan SNI 2847:2019",
+                category: "Material Konstruksi",
+                readTime: "6 min baca",
+                date: "24 Okt 2026",
+                sniTag: "SNI 2847:2019",
+                summary: "Pembahasan mendalam tentang campuran semen Portland, agregat halus, agregat kasar, serta rasio air-semen (fas) dalam membentuk kuat tekan beton ideal.",
+                imageIcon: "🧱",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Beton merupakan salah satu bahan bangunan komposit yang paling dominan digunakan dalam infrastruktur modern. Sifat utamanya adalah memiliki kuat tekan (compressive strength) yang sangat tinggi, namun relatif lemah terhadap gaya tarik (tensile strength).</p>
+                    
+                    <h4 class="font-bold text-white text-base pt-2">1. Komponen Utama Penyusun Beton</h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-300 text-sm">
+                        <li><strong>Semen Portland:</strong> Bertindak sebagai bahan pengikat hidrolis melalui proses hidrasi.</li>
+                        <li><strong>Agregat Halus (Pasir):</strong> Mengisi rongga antara agregat kasar dengan modulus kehalusan yang terkontrol.</li>
+                        <li><strong>Agregat Kasar (Kerikil/Split):</strong> Memberikan ketahanan mekanis utama (ukuran 10mm - 30mm).</li>
+                        <li><strong>Air Bersih:</strong> Memicu reaksi kimia hidrasi semen. Nilai Fas (Faktor Air Semen) ideal berkisar 0.40 - 0.55.</li>
+                    </ul>
+
+                    <h4 class="font-bold text-white text-base pt-2">2. Pengujian Kuat Tekan Beton</h4>
+                    <p class="text-slate-300 leading-relaxed text-sm">Berdasarkan <strong>SNI 2847:2019</strong>, pengujian mutu beton dilakukan menggunakan sampel silinder beton (diameter 15 cm x tinggi 30 cm) pada umur 28 hari dengan satuan MPa (Megapascal).</p>
+                    
+                    <div class="p-3 bg-darksurface border border-slateborder rounded-xl text-xs font-mono text-brandblue">
+                        Rumus Kuat Tekan: fc' = P / A (dimana P = Beban Hancur Maksimum, A = Luas Penampang Silinder)
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Fungsi Baja Tulangan (Rebar) pada Struktur Beton Bertulang",
+                category: "Material Konstruksi",
+                readTime: "5 min baca",
+                date: "22 Okt 2026",
+                sniTag: "SNI 2052:2017",
+                summary: "Memahami interaksi mekanis antara beton dan baja tulangan polos (BJTP) serta ulir (BJTS) untuk menahan momen lentur dan gaya geser.",
+                imageIcon: "⚙️",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Karena beton lemah terhadap tegangan tarik, kombinasi dengan baja tulangan (rebar) menghasilkan <i>Beton Bertulang</i>. Baja tulangan diletakkan pada zona-zona yang mengalami tarik akibat beban luar.</p>
+
+                    <h4 class="font-bold text-white text-base pt-2">Jenis Baja Tulangan di Indonesia:</h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-300 text-sm">
+                        <li><strong>BJTP (Baja Tulangan Polos):</strong> Memiliki permukaan licin. Digunakan untuk sengkang (begel) atau struktur berskala ringan.</li>
+                        <li><strong>BJTS (Baja Tulangan Sirip/Ulir):</strong> Memiliki sirip memanjang dan melintang untuk meningkatkan kelekatan (bond strength) dengan beton. Digunakan sebagai tulangan utama balok dan kolom.</li>
+                    </ul>
+
+                    <p class="text-slate-300 leading-relaxed text-sm">Berdasarkan SNI 2052:2017, mutu rebar yang umum digunakan mencakup BJTS 280, BJTS 420A, dan BJTS 520.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Mengenal Pondasi dan Perannya pada Keamanan Bangunan",
+                category: "Dasar Konstruksi Bangunan",
+                readTime: "7 min baca",
+                date: "19 Okt 2026",
+                sniTag: "SNI 8460:2017",
+                summary: "Panduan pemilihan jenis pondasi dangkal (footplate/cakar ayam) dan pondasi dalam (bored pile/tiang pancang) berdasarkan daya dukung tanah.",
+                imageIcon: "🏛️",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Pondasi adalah bagian paling bawah dari elemen struktur yang bertugas menyalurkan seluruh beban mati (dead load) dan beban hidup (live load) bangunan ke dalam lapisan tanah di bawahnya secara aman tanpa mengalami keruntuhan geser.</p>
+
+                    <h4 class="font-bold text-white text-base pt-2">Klasifikasi Pondasi:</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-slate-300 text-sm">
+                        <li><strong>Pondasi Dangkal:</strong> Digunakan jika tanah keras berada dekat permukaan (&lt; 3 meter). Contoh: Pondasi Batu Kali, Pondasi Telapak (Footplate), Pondasi Raft.</li>
+                        <li><strong>Pondasi Dalam:</strong> Digunakan untuk gedung bertingkat atau tanah permukaan lunak. Contoh: Tiang Pancang (Spun Pile) dan Bored Pile.</li>
+                    </ol>
+                `
+            },
+            {
+                id: 4,
+                title: "Memahami Fungsi Kolom dan Balok dalam Penyaluran Beban",
+                category: "Dasar Konstruksi Bangunan",
+                readTime: "5 min baca",
+                date: "15 Okt 2026",
+                sniTag: "SNI 1726:2019",
+                summary: "Prinsip dasar Sistem Rangka Pemikul Momen (SRPM) di mana balok menerima beban lentur dan meneruskannya ke kolom sebagai komponen tekan utama.",
+                imageIcon: "🏢",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Dalam hirarki penyaluran beban gedung: Beban Lantai &rarr; Balok Anak &rarr; Balok Induk &rarr; Kolom &rarr; Pondasi &rarr; Tanah Hard Layer.</p>
+                    
+                    <h4 class="font-bold text-white text-base pt-2">Prinsip Strong-Column Weak-Beam</h4>
+                    <p class="text-slate-300 leading-relaxed text-sm">Dalam perencanaan bangunan tahan gempa (SNI 1726:2019), kolom dirancang memiliki kapasitas momen lebih besar daripada balok yang merangka padanya, sehingga jika terjadi gempa ekstrem, sendi plastis terbentuk di balok terlebih dahulu.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Pengantar Building Information Modeling (BIM) dalam Rekayasa Sipil",
+                category: "Teknologi Konstruksi",
+                readTime: "8 min baca",
+                date: "10 Okt 2026",
+                sniTag: "ISO 19650",
+                summary: "Bagaimana teknologi BIM 3D, 4D, dan 5D mengubah paradigma perencanaan dari gambar 2D manual menjadi digital twin yang terintegrasi.",
+                imageIcon: "🖥️",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Building Information Modeling (BIM) bukan sekadar software gambar 3D, melainkan sebuah metodologi kolaboratif berbasis objek cerdas yang menyimpan informasi geometri, spesifikasi material, dan biaya secara terpusat.</p>
+
+                    <h4 class="font-bold text-white text-base pt-2">Dimensi BIM:</h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-300 text-sm">
+                        <li><strong>3D BIM:</strong> Pemodelan parametrik 3 dimensi & Clash Detection.</li>
+                        <li><strong>4D BIM:</strong> Integrasi waktu dan penjadwalan proyek (Simulasi Konstruksi).</li>
+                        <li><strong>5D BIM:</strong> Estimasi biaya otomatis (Quantity Take-off / RAB).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                title: "Tahapan Dasar Pelaksanaan dan Estimasi Biaya (RAB) Konstruksi Gedung",
+                category: "Dokumentasi Proyek",
+                readTime: "6 min baca",
+                date: "05 Okt 2026",
+                sniTag: "AHSP 2023",
+                summary: "Langkah-langkah praktis dari pengukuran lahan (setting out), pekerjaan tanah, pembesian, bekisting, hingga perhitung nilai AHSP.",
+                imageIcon: "📋",
+                content: `
+                    <p class="text-slate-300 leading-relaxed text-sm">Rencana Anggaran Biaya (RAB) disusun berdasarkan Analisis Harga Satuan Pekerjaan (AHSP) yang mengalikan Volume Pekerjaan dengan Harga Satuan Pekerjaan (Bahan + Upah + Alat).</p>
+
+                    <div class="p-3 bg-darksurface border border-slateborder rounded-xl text-xs font-mono text-brandamber">
+                        RAB Total = Sum (Volume Pekerjaan x Harga Satuan AHSP)
+                    </div>
+                `
+            }
+        ];
+
+        /* ================= MATERIALS DATASTORE ================= */
+        const MATERIALS_DATA = [
+            {
+                name: "Beton Bertulang (Reinforced Concrete)",
+                type: "Komposit Aksial & Lentur",
+                code: "SNI 2847:2019",
+                icon: "🧱",
+                desc: "Material komposit gabungan beton (kuat tekan tinggi) dan baja tulangan (kuat tarik tinggi) untuk membentuk komponen struktur utama.",
+                specs: [
+                    "Kuat Tekan (fc'): 20 - 50 MPa",
+                    "Berat Jenis: ~2,400 kg/m³",
+                    "Modulus Elastisitas: Ec = 4700 √fc'",
+                    "Aplikasi: Kolom, Balok, Plat, Pondasi"
+                ]
+            },
+            {
+                name: "Baja Tulangan (Rebar)",
+                type: "Baja Karbon Strikur",
+                code: "SNI 2052:2017",
+                icon: "⚙️",
+                desc: "Batangan baja berbentuk polos (BJTP) atau sirip/ulir (BJTS) yang ditanam dalam beton untuk memberikan ketahanan terhadap gaya tarik dan geser.",
+                specs: [
+                    "Kuat Leleh (fy): 280 MPa (Polos), 420 MPa (Ulir)",
+                    "Modulus Elastisitas (Es): 200,000 MPa",
+                    "Panjang Standar: 12 meter",
+                    "Aplikasi: Tulangan Utama & Sengkang Begel"
+                ]
+            },
+            {
+                name: "Kayu Konstruksi & Rekayasa",
+                type: "Material Alam / Glulam",
+                code: "SNI 7973:2013",
+                icon: "🪵",
+                desc: "Material alami ramah lingkungan dengan rasio kekuatan terhadap berat yang tinggi. Banyak digunakan untuk bekisting, perancah, dan rangka atap.",
+                specs: [
+                    "Kelas Kuat: Kelas I - IV",
+                    "Kadar Air Maksimum: 15% - 19%",
+                    "Keunggulan: Mudah dipotong & isolator termal",
+                    "Aplikasi: Bekisting Semantara, Rangka Atap"
+                ]
+            },
+            {
+                name: "Asfal & Agregat Perkerasan",
+                type: "Viskoelastis / Flexible Pavement",
+                code: "Spesifikasi Bina Marga 2018",
+                icon: "🛣️",
+                desc: "Campuran perekat asfal (bitumen) dan agregat bergradasi yang dihampar dan dipadatkan sebagai lapisan perkerasan jalan raya.",
+                specs: [
+                    "Penetrasi Asfal: Pen 60/70",
+                    "Suhu Campuran Hot-Mix: 145°C - 165°C",
+                    "Karakteristik: Kedap air & fleksibel",
+                    "Aplikasi: Lapisan Aus (AC-WC) & Binder"
+                ]
+            }
+        ];
+
+        /* ================= TECHNOLOGIES DATASTORE ================= */
+        const TECH_DATA = [
+            {
+                title: "Building Information Modeling (BIM)",
+                category: "Digital Twins",
+                icon: "🏗️",
+                desc: "Integrasi model 3D parametrik dengan basis data elemen bangunan untuk meminimalkan kendala overlap di lapangan (clash detection)."
+            },
+            {
+                title: "CAD & Structural Analysis Software",
+                category: "Design Tools",
+                icon: "💻",
+                desc: "Penggunaan AutoCAD, Autodesk Revit, ETABS, dan SAP2000 dalam melakukan simulasi pembebanan struktur dan analisis gempa."
+            },
+            {
+                title: "Digital Cost Estimating (RAB & BQ)",
+                category: "Management",
+                icon: "📊",
+                desc: "Otomatisasi perhitungan volume pekerjaan dari model 3D (Quantity Take-off) terintegrasi langsung dengan formula Excel AHSP."
+            },
+            {
+                title: "Metode Precast / Pra-Cetak",
+                category: "Modern Method",
+                icon: "🧩",
+                desc: "Pencetakan komponen beton (girder jembatan, tiang pancang, dinding precast) di pabrik terintegrasi untuk menjaga kontol mutu."
+            }
+        ];
+
+        /* ================= PROJECTS DATASTORE ================= */
+        const PROJECTS_DATA = [
+            {
+                title: "Simulasi Perancangan Gedung Perkuliahan 5 Lantai",
+                type: "Studi Kasus Akademik UTS",
+                location: "Kampus R2 - Simulasi",
+                icon: "🏢",
+                badge: "Simulasi Akademik",
+                desc: "Perancangan struktur beton bertulang menggunakan Sistem Rangka Pemikul Momen Khusus (SRPMK) tahan gempa sesuai SNI 1726:2019.",
+                phases: ["Analisis Pembebanan (Dead/Live/Quake)", "Pemodelan SAP2000 3D", "Detail Penulangan Balok & Kolom", "Penyusunan RAB & BQ"]
+            },
+            {
+                title: "Pemodelan Sub-Structure Jembatan Gelagar Beton",
+                type: "Studi Kasus Jembatan",
+                location: "Desain Simulasi Lapangan",
+                icon: "🌉",
+                badge: "Simulasi Akademik",
+                desc: "Analisis perancangan abutment dan pondasi tiang pancang (bored pile) penopang gelagar beton prategang (PC-I Girder).",
+                phases: ["Pengujian Tanah (SPT & CPT)", "Hitungan Daya Dukung Tiang", "Desain Abutment Beton", "Gambar Kerja AutoCad"]
+            }
+        ];
+
+        /* ================= COMMENTS STATE ================= */
+        let currentArticleComments = {
+            1: [
+                { author: "Budi Santoso", text: "Penjelasan faktor air semen (fas) sangat jelas untuk mahasiswa semester awal!" },
+                { author: "Nadia Utami", text: "Terima kasih mas Reyhan, acuan SNI 2847:2019 nya sangat bermanfaat." }
+            ]
+        };
+        let activeArticleId = null;
+
+        /* ================= APP INITIALIZATION ================= */
+        window.onload = function() {
+            renderHomeArticles();
+            renderMateriCatalog(ARTICLES_DATA);
+            renderMaterialCards();
+            renderTeknologiCards();
+            renderProyekCards();
+        };
+
+        /* ================= NAVIGATION VIEW SWITCHER ================= */
+        function switchView(viewId) {
+            // Hide all view sections
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(v => v.classList.add('hidden'));
+
+            // Show selected view
+            const target = document.getElementById(`view-${viewId}`);
+            if(target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update active state in nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active-nav'));
+
+            const activeBtn = document.getElementById(`nav-${viewId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('active-nav');
+            }
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /* ================= HOME RENDER & SEARCH ================= */
+        function renderHomeArticles() {
+            const container = document.getElementById('home-articles-grid');
+            if(!container) return;
+
+            const featured = ARTICLES_DATA.slice(0, 6);
+            container.innerHTML = featured.map(art => `
+                <div class="bg-darkcard border border-slateborder hover:border-brandblue/60 rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-brandblue/10 text-brandblue font-semibold border border-brandblue/20">${art.category}</span>
+                            <span class="text-slate-400 font-mono">${art.sniTag}</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base leading-snug hover:text-brandblue transition-colors cursor-pointer" onclick="openArticleModal(${art.id})">
+                            ${art.title}
+                        </h3>
+                        <p class="text-slate-400 text-xs leading-relaxed line-clamp-3">${art.summary}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slateborder/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400"><i class="fa-regular fa-clock text-brandblue"></i> ${art.readTime}</span>
+                        <button onclick="openArticleModal(${art.id})" class="text-brandblue font-semibold hover:text-sky-300 flex items-center gap-1">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleHomeSearch() {
+            const query = document.getElementById('home-search-input').value.toLowerCase();
+            if(!query) return;
+            filterCategoryAndSwitch('All', query);
+        }
+
+        function handleHomeSearchBtn() {
+            handleHomeSearch();
+        }
+
+        function filterCategoryAndSwitch(catName, searchQuery = "") {
+            switchView('materi');
+            if(searchQuery) {
+                document.getElementById('materi-search-input').value = searchQuery;
+                filterMateriSearch();
+            } else {
+                filterMateri(catName);
+            }
+        }
+
+        /* ================= MATERI RENDER & FILTERS ================= */
+        function renderMateriCatalog(items) {
+            const container = document.getElementById('materi-catalog-grid');
+            const countText = document.getElementById('materi-count-text');
+            if(!container) return;
+
+            if(countText) countText.textContent = items.length;
+
+            if(items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-darkcard rounded-2xl border border-slateborder space-y-3">
+                        <div class="text-3xl">🔍</div>
+                        <h4 class="text-white font-bold">Artikel Tidak Ditemukan</h4>
+                        <p class="text-slate-400 text-xs">Coba kata kunci pencarian lain seperti "beton", "baja", atau "RAB".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(art => `
+                <div class="bg-darkcard border border-slateborder hover:border-brandblue/60 rounded-2xl p-6 flex flex-col justify-between transition-all space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-brandblue/10 text-brandblue font-semibold border border-brandblue/20">${art.category}</span>
+                            <span class="text-slate-400 font-mono">${art.date}</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base leading-snug cursor-pointer hover:text-brandblue transition-colors" onclick="openArticleModal(${art.id})">
+                            ${art.title}
+                        </h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">${art.summary}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slateborder/60 flex items-center justify-between text-xs">
+                        <span class="text-brandcyan font-mono">${art.sniTag}</span>
+                        <button onclick="openArticleModal(${art.id})" class="bg-darksurface hover:bg-slate-700 text-white border border-slateborder px-3.5 py-1.5 rounded-lg transition-colors">
+                            Baca Modul
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let currentCategoryFilter = 'All';
+
+        function filterMateri(catName) {
+            currentCategoryFilter = catName;
+            
+            // Update UI pills
+            const pills = document.querySelectorAll('.cat-pill');
+            pills.forEach(p => {
+                p.classList.remove('bg-brandblue', 'text-darkbg');
+                p.classList.add('bg-darksurface', 'text-slate-300');
+            });
+
+            event.target.classList.remove('bg-darksurface', 'text-slate-300');
+            event.target.classList.add('bg-brandblue', 'text-darkbg');
+
+            applyMateriFilters();
+        }
+
+        function filterMateriSearch() {
+            applyMateriFilters();
+        }
+
+        function applyMateriFilters() {
+            const query = document.getElementById('materi-search-input').value.toLowerCase();
+            
+            const filtered = ARTICLES_DATA.filter(art => {
+                const matchesCat = currentCategoryFilter === 'All' || art.category === currentCategoryFilter;
+                const matchesSearch = art.title.toLowerCase().includes(query) || 
+                                      art.summary.toLowerCase().includes(query) || 
+                                      art.sniTag.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            renderMateriCatalog(filtered);
+        }
+
+        /* ================= MATERIAL CARDS RENDER ================= */
+        function renderMaterialCards() {
+            const container = document.getElementById('material-cards-container');
+            if(!container) return;
+
+            container.innerHTML = MATERIALS_DATA.map(mat => `
+                <div class="bg-darkcard border border-slateborder rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-darksurface border border-slateborder flex items-center justify-center text-3xl">
+                                ${mat.icon}
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">${mat.name}</h3>
+                                <span class="text-xs font-mono text-brandamber">${mat.code}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${mat.desc}</p>
+
+                    <div class="space-y-2 pt-2 border-t border-slateborder/60">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Spesifikasi & Karakteristik Utama:</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                            ${mat.specs.map(s => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brandblue text-[10px]"></i> ${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ================= TEKNOLOGI CARDS RENDER ================= */
+        function renderTeknologiCards() {
+            const container = document.getElementById('teknologi-cards-container');
+            if(!container) return;
+
+            container.innerHTML = TECH_DATA.map(tech => `
+                <div class="bg-darkcard border border-slateborder hover:border-brandcyan/60 rounded-2xl p-6 space-y-4 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brandcyan/10 border border-brandcyan/30 flex items-center justify-center text-2xl">
+                        ${tech.icon}
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-brandcyan">${tech.category}</span>
+                        <h3 class="text-base font-bold text-white mb-2">${tech.title}</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">${tech.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ================= PROYEK CARDS RENDER ================= */
+        function renderProyekCards() {
+            const container = document.getElementById('proyek-cards-container');
+            if(!container) return;
+
+            container.innerHTML = PROJECTS_DATA.map(pro => `
+                <div class="bg-darkcard border border-slateborder rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slateborder/60 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">${pro.icon}</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">${pro.title}</h3>
+                                <span class="text-xs text-slate-400">${pro.type}</span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            ${pro.badge}
+                        </span>
+                    </div>
+
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${pro.desc}</p>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-mono text-brandblue uppercase">Tahapan Pekerjaan / Pemodelan:</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                            ${pro.phases.map((ph, idx) => `
+                                <div class="bg-darksurface border border-slateborder p-2.5 rounded-xl flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-brandblue/20 text-brandblue text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
+                                    <span>${ph}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ================= MODAL 1: ARTICLE READER ================= */
+        function openArticleModal(artId) {
+            const article = ARTICLES_DATA.find(a => a.id === artId);
+            if(!article) return;
+
+            activeArticleId = artId;
+
+            document.getElementById('modal-cat-badge').textContent = article.category + " • " + article.sniTag;
+            
+            const body = document.getElementById('modal-article-body');
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">${article.title}</h2>
+                    <div class="flex items-center gap-4 text-xs text-slate-400 border-b border-slateborder pb-4 font-mono">
+                        <span><i class="fa-regular fa-calendar text-brandblue"></i> ${article.date}</span>
+                        <span><i class="fa-regular fa-clock text-brandcyan"></i> ${article.readTime}</span>
+                        <span>Penulis: Reyhan J. Aprisal</span>
+                    </div>
+                    <div class="space-y-4 pt-2">
+                        ${article.content}
+                    </div>
+
+                    <div class="bg-darksurface border border-slateborder p-4 rounded-2xl flex items-center gap-4 text-xs text-slate-300 mt-6">
+                        <div class="w-10 h-10 rounded-full bg-brandblue text-darkbg font-bold flex items-center justify-center shrink-0">
+                            RJA
+                        </div>
+                        <div>
+                            <div class="font-bold text-white">Reyhan Junaidi Aprisal (NIM 2511102443010)</div>
+                            <div class="text-slate-400 text-[11px]">Mahasiswa Teknik Sipil Class R2 • Pembuat Modul Edukasi</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            renderComments(artId);
+
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        function renderComments(artId) {
+            const list = document.getElementById('modal-comments-list');
+            const comments = currentArticleComments[artId] || [];
+
+            if(comments.length === 0) {
+                list.innerHTML = `<p class="text-slate-500 italic">Belum ada komentar. Jadilah yang pertama berdiskusi!</p>`;
+                return;
+            }
+
+            list.innerHTML = comments.map(c => `
+                <div class="bg-darkcard border border-slateborder p-3 rounded-xl space-y-1">
+                    <div class="font-bold text-brandblue text-xs">${c.author}</div>
+                    <div class="text-slate-300 text-xs">${c.text}</div>
+                </div>
+            `).join('');
+        }
+
+        function handleAddComment(e) {
+            e.preventDefault();
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            if(!text || !activeArticleId) return;
+
+            if(!currentArticleComments[activeArticleId]) {
+                currentArticleComments[activeArticleId] = [];
+            }
+
+            currentArticleComments[activeArticleId].push({
+                author: "Pengunjung / Mahasiswa R2",
+                text: text
+            });
+
+            input.value = '';
+            renderComments(activeArticleId);
+            showToast("Komentar Anda berhasil ditambahkan!");
+        }
+
+        /* ================= MODAL 2: CALCULATOR LOGIC ================= */
+        function openCalcModal() {
+            document.getElementById('calc-modal').classList.remove('hidden');
+            runConcreteCalculation();
+        }
+
+        function closeCalcModal() {
+            document.getElementById('calc-modal').classList.add('hidden');
+        }
+
+        function runConcreteCalculation() {
+            const len = parseFloat(document.getElementById('calc-length').value) || 0;
+            const wid = parseFloat(document.getElementById('calc-width').value) || 0;
+            const hgt = parseFloat(document.getElementById('calc-height').value) || 0;
+            const priceM3 = parseFloat(document.getElementById('calc-price-per-m3').value) || 0;
+
+            const volume = len * wid * hgt;
+
+            // SNI 7394:2008 Standard Concrete Mix Ratios for K-250 per m3:
+            // Cement ~384 kg (7.68 bags), Sand ~692 kg (0.49 m3), Gravel ~1039 kg (0.74 m3), Water ~215 L
+            const cementBags = (volume * 7.68).toFixed(1);
+            const sandM3 = (volume * 0.49).toFixed(2);
+            const gravelM3 = (volume * 0.74).toFixed(2);
+            const waterL = Math.round(volume * 215);
+
+            const totalCost = Math.round(volume * priceM3);
+
+            document.getElementById('res-volume').textContent = volume.toFixed(2) + ' m³';
+            document.getElementById('res-semen').textContent = cementBags + ' zak';
+            document.getElementById('res-pasir').textContent = sandM3 + ' m³';
+            document.getElementById('res-kerikil').textContent = gravelM3 + ' m³';
+            document.getElementById('res-air').textContent = waterL + ' L';
+            document.getElementById('res-total-cost').textContent = 'Rp ' + totalCost.toLocaleString('id-ID');
+        }
+
+        /* ================= CONTACT FORM SIMULATION ================= */
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+
+            if(!name || !email || !message) {
+                showToast("Mohon lengkapi semua kolom formulir.");
+                return;
+            }
+
+            // Reset form
+            document.getElementById('contact-form').reset();
+            showToast(`Terima kasih ${name}, pesan simulasi Anda telah terkirim!`);
+        }
+
+        /* ================= TOAST NOTIFICATION ================= */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
